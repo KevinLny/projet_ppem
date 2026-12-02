@@ -51,14 +51,14 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
     if (x_min + (x_max - x_min) * 1.0 / (width - 1) == x_min || y_min + (y_max - y_min) * 1.0 / (height - 1) == y_min)
     {
         fprintf(stderr, "Range is too small for sufficient precision\n");
-        free(mandelbrot_set);
+        //free(mandelbrot_set);
         return NULL;
     }
     
 
     // Fill the Mandelbrot set array
     unsigned int i, j;
-     #pragma omp parallel for schedule (dynamic, 2)
+     #pragma omp parallel for schedule (guided,4) private(i)
     for (/*unsigned int*/ j = 0; j < height; j++)
     {
         for (/*unsigned int*/ i = 0; i < width; i++)
@@ -82,6 +82,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
 
     // Fill the YUV image based on the Mandelbrot set values
     // Scan the pixels in 2x2 blocks to compute U and V values
+    #pragma omp parallel for schedule (guided,6)
     for (unsigned int j = 0; j < height; j += 2)
     {
         for (unsigned int i = 0; i < width; i += 2)
