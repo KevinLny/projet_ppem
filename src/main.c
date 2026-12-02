@@ -19,9 +19,11 @@ int stopThreads = 0;
 
 int main(int argc, char *argv[])
 {
+	printf("Mandelbrot project !\n");
+	#if defined(_WIN32) || defined(__linux__ )
     // Initialize display
     yuvDisplayInit(0, DISPLAY_W, DISPLAY_H);
-
+	#endif
     // Cumulative time and steps
     double cumulativeTime = 0;
     unsigned int cumulativeSteps = 0;
@@ -50,9 +52,10 @@ int main(int argc, char *argv[])
         TrajectoryPoint *origin = &trajectory[originIndex];
         TrajectoryPoint *destination = &trajectory[destinationIndex];
 
+		#if defined(_WIN32) || defined(__linux__ )
         // Reset timing for this waypoint segment.
         startTiming(0);
-
+		#endif
         // Print the mandelbrot for the given waypoints
         unsigned int step;
         for (step = 0; step < destination->steps && !stopThreads; step++)
@@ -78,25 +81,33 @@ int main(int argc, char *argv[])
             // Display mandelbrot
             mandelbrotToYUV(mandelbrot_set, DISPLAY_H, DISPLAY_W, MAX_ITER, yuv_image);
 
+			#if defined(_WIN32) || defined(__linux__ )
             yuvDisplay(0, yuv_image, yuv_image + DISPLAY_H * DISPLAY_W, yuv_image + (unsigned int)(1.5 * DISPLAY_H * DISPLAY_W));
+			#endif
         }
 
-        // Display clock
-        unsigned int time = stopTiming(0);
-        double elapsedSeconds = time / 1000000.0;
-        cumulativeTime += elapsedSeconds;
         cumulativeSteps += step;
-        double fps = step / elapsedSeconds;
-        double cumulativeFps = cumulativeSteps / cumulativeTime;
-        printf("FPS: %.2f (global: %.2f)\n", fps, cumulativeFps);
 
+		#if defined(_WIN32) || defined(__linux__ )
+		// Display clock
+		unsigned int time = stopTiming(0);
+		double elapsedSeconds = time / 1000000.0;
+		cumulativeTime += elapsedSeconds;
+		double fps = step / elapsedSeconds;
+		double cumulativeFps = cumulativeSteps / cumulativeTime;
+		printf("FPS: %.2f (global: %.2f)\n", fps, cumulativeFps);
+		#else
+		printf("Nb of frames processed: %d, global: %d\n", step, cumulativeSteps);
+		#endif
         // Increment trajectory
         originIndex = (originIndex + 1) % trajectoryLength;
         destinationIndex = (destinationIndex + 1) % trajectoryLength;
     }
 
+	#if defined(_WIN32) || defined(__linux__ )
     // Finalize display
     yuvFinalize(0);
+	#endif
     free(mandelbrot_set);
     free(yuv_image);
 

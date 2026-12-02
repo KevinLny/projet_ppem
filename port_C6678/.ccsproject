@@ -6,6 +6,7 @@
 	<deviceEndianness value="little"/>
 	<codegenToolVersion value="8.1.0"/>
 	<isElfFormat value="true"/>
+	<connection value="common/targetdb/connections/TIXDS100usb_Connection.xml"/>
 	<rts value="libc.a"/>
 	<createSlaveProjects value=""/>
 	<templateProperties value="id=org.eclipse.rtsc.project.templates.EmptyRtscApplication,buildProfile=release,isHybrid=true,"/>
