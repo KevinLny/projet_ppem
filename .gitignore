@@ -1,1 +1,8 @@
 build/*
+RemoteSystemsTempFiles/
+port_C6678/Debug
+port_C6678/Release
+port_C6678/com.ti.ccstudio.project.core/
+.metadata/.plugins/org.eclipse.core.resources/.history/
+.metadata/.plugins/org.eclipse.core.resources/.projects/port_C6678/.indexes
+.metadata/.plugins/org.eclipse.core.resources/.projects/port_C6678/com.ti.ccstudio.project.core/
