@@ -91,7 +91,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
     }
 
     // Allocate memory for the YUV image
-    unsigned char *yuv_image = (unsigned char *)malloc(width * height * 3 * sizeof(unsigned char));
+    //unsigned char *yuv_image = (unsigned char *)malloc(width * height * 3 * sizeof(unsigned char));
     if (yuv_image == NULL)
     {
         fprintf(stderr, "Memory allocation failed for yuv_image\n");
