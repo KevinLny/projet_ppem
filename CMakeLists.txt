@@ -69,6 +69,10 @@ file(
 
 add_executable(mandelbrot ${source_files} ${header_files})
 
+if(ENABLE_PROFILING AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    set_source_files_properties(src/trace.c PROPERTIES COMPILE_FLAGS "-fno-instrument-functions")
+endif()
+
 # OpenMP
 find_package(OpenMP REQUIRED)
 
