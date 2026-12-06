@@ -1,6 +1,6 @@
 # performance without optimisation:
 
-lobal FPS: 7.99
+global FPS: 7.99
 
 Total function calls: 462
 <div>

@@ -15,7 +15,7 @@ option(ENABLE_PROFILING "Enable profiling with GCC code instrumentation." OFF)
 if(ENABLE_PROFILING AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
 	MESSAGE("Enable gprof profiling for GNU/MinGW Debug builds")
 	add_definitions( -DENABLE_PROFILING )
-	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --fno-pie -g -finstrument-functions")
+	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-pie -g -finstrument-functions")
 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -no-pie")
 	if(WIN32)
 		# Keep traced function pointers in the executable's link-time address range.
