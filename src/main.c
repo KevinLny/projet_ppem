@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <omp.h>
 
 #include "md5.h"
 #include "clock.h"
@@ -14,11 +15,14 @@
 #include "mandelbrot.h"
 
 #define MAX_ITER 75
+#define NB_THREADS 16
 
 int stopThreads = 0;
 
 int main(int argc, char *argv[])
 {
+    omp_set_num_threads(NB_THREADS);
+
     // Initialize display
     yuvDisplayInit(0, DISPLAY_W, DISPLAY_H);
 
