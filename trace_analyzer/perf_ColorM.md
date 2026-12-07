@@ -1,0 +1,468 @@
+# performance with color mapping optimisation:
+FPS: 9.59 (global: 3.50)
+Total function calls: 4417
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>call_count</th>
+      <th>percent_of_total_incl</th>
+      <th>percent_of_total_excl</th>
+      <th>total_cpu_time_including_children</th>
+      <th>total_cpu_time_excluding_children</th>
+      <th>avg_cpu_time_including_children</th>
+      <th>avg_cpu_time_excluding_children</th>
+      <th>percent_of_parent_incl</th>
+      <th>percent_of_parent_excl</th>
+    </tr>
+    <tr>
+      <th>display_name</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>main</th>
+      <td>1</td>
+      <td>100.00</td>
+      <td>0.00</td>
+      <td>102347492</td>
+      <td>4917</td>
+      <td>1.023475e+08</td>
+      <td>4917.00</td>
+      <td>100.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>├── yuvDisplayInit</th>
+      <td>1</td>
+      <td>0.18</td>
+      <td>0.18</td>
+      <td>188488</td>
+      <td>188479</td>
+      <td>1.884880e+05</td>
+      <td>188479.00</td>
+      <td>0.18</td>
+      <td>0.18</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; └── startTiming</th>
+      <td>4</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>9</td>
+      <td>9</td>
+      <td>2.250000e+00</td>
+      <td>2.25</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>├── startTiming</th>
+      <td>6</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>6</td>
+      <td>6</td>
+      <td>1.000000e+00</td>
+      <td>1.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>├── fillMandelbrot</th>
+      <td>358</td>
+      <td>96.09</td>
+      <td>96.09</td>
+      <td>98348756</td>
+      <td>98348756</td>
+      <td>2.747172e+05</td>
+      <td>274717.20</td>
+      <td>96.09</td>
+      <td>96.09</td>
+    </tr>
+    <tr>
+      <th>├── MD5_Update</th>
+      <td>358</td>
+      <td>1.92</td>
+      <td>0.01</td>
+      <td>1965183</td>
+      <td>10752</td>
+      <td>5.489340e+03</td>
+      <td>30.03</td>
+      <td>1.92</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; ├── MD5_Init</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>380</td>
+      <td>380</td>
+      <td>1.060000e+00</td>
+      <td>1.06</td>
+      <td>0.02</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; ├── body</th>
+      <td>358</td>
+      <td>1.91</td>
+      <td>1.91</td>
+      <td>1952873</td>
+      <td>1952873</td>
+      <td>5.454950e+03</td>
+      <td>5454.95</td>
+      <td>99.37</td>
+      <td>99.37</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; └── MD5_Final</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1178</td>
+      <td>645</td>
+      <td>3.290000e+00</td>
+      <td>1.80</td>
+      <td>0.06</td>
+      <td>0.03</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; │&nbsp;&nbsp; └── body</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>533</td>
+      <td>533</td>
+      <td>1.490000e+00</td>
+      <td>1.49</td>
+      <td>45.25</td>
+      <td>45.25</td>
+    </tr>
+    <tr>
+      <th>├── mandelbrotToYUV</th>
+      <td>358</td>
+      <td>1.33</td>
+      <td>1.33</td>
+      <td>1358144</td>
+      <td>1358144</td>
+      <td>3.793700e+03</td>
+      <td>3793.70</td>
+      <td>1.33</td>
+      <td>1.33</td>
+    </tr>
+    <tr>
+      <th>├── yuvDisplay</th>
+      <td>358</td>
+      <td>0.47</td>
+      <td>0.41</td>
+      <td>477778</td>
+      <td>420967</td>
+      <td>1.334580e+03</td>
+      <td>1175.89</td>
+      <td>0.47</td>
+      <td>0.41</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; ├── stopTiming</th>
+      <td>358</td>
+      <td>0.03</td>
+      <td>0.03</td>
+      <td>28063</td>
+      <td>28063</td>
+      <td>7.839000e+01</td>
+      <td>78.39</td>
+      <td>5.87</td>
+      <td>5.87</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; ├── startTiming</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>470</td>
+      <td>470</td>
+      <td>1.310000e+00</td>
+      <td>1.31</td>
+      <td>0.10</td>
+      <td>0.10</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; └── exitCallBack</th>
+      <td>816</td>
+      <td>0.03</td>
+      <td>0.03</td>
+      <td>28278</td>
+      <td>28278</td>
+      <td>3.465000e+01</td>
+      <td>34.65</td>
+      <td>5.92</td>
+      <td>5.92</td>
+    </tr>
+    <tr>
+      <th>├── stopTiming</th>
+      <td>6</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>4</td>
+      <td>4</td>
+      <td>6.700000e-01</td>
+      <td>0.67</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>└── yuvFinalize</th>
+      <td>1</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>4216</td>
+      <td>4212</td>
+      <td>4.216000e+03</td>
+      <td>4212.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>│&nbsp;&nbsp; └── exitCallBack</th>
+      <td>2</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>4</td>
+      <td>4</td>
+      <td>2.000000e+00</td>
+      <td>2.00</td>
+      <td>0.09</td>
+      <td>0.09</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>call_count</th>
+      <th>percent_of_total_incl</th>
+      <th>percent_of_total_excl</th>
+      <th>total_cpu_time_including_children</th>
+      <th>total_cpu_time_excluding_children</th>
+      <th>avg_cpu_time_including_children</th>
+      <th>avg_cpu_time_excluding_children</th>
+      <th>function_file</th>
+      <th>function_address</th>
+    </tr>
+    <tr>
+      <th>function_name</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>main</th>
+      <td>1</td>
+      <td>100.00</td>
+      <td>0.00</td>
+      <td>102347492</td>
+      <td>4917</td>
+      <td>1.023475e+08</td>
+      <td>4917.00</td>
+      <td>/home/boris/Desktop/projet_ppem/src/main.c:21</td>
+      <td>0x4025d0</td>
+    </tr>
+    <tr>
+      <th>yuvDisplayInit</th>
+      <td>1</td>
+      <td>0.18</td>
+      <td>0.18</td>
+      <td>188488</td>
+      <td>188479</td>
+      <td>1.884880e+05</td>
+      <td>188479.00</td>
+      <td>/home/boris/Desktop/projet_ppem/src/yuvDisplay...</td>
+      <td>0x4047d0</td>
+    </tr>
+    <tr>
+      <th>startTiming</th>
+      <td>368</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>485</td>
+      <td>485</td>
+      <td>1.320000e+00</td>
+      <td>1.32</td>
+      <td>/home/boris/Desktop/projet_ppem/src/clock.c:35</td>
+      <td>0x402940</td>
+    </tr>
+    <tr>
+      <th>fillMandelbrot</th>
+      <td>358</td>
+      <td>96.09</td>
+      <td>96.09</td>
+      <td>98348756</td>
+      <td>98348756</td>
+      <td>2.747172e+05</td>
+      <td>274717.20</td>
+      <td>/home/boris/Desktop/projet_ppem/src/mandelbrot...</td>
+      <td>0x402a50</td>
+    </tr>
+    <tr>
+      <th>MD5_Update</th>
+      <td>358</td>
+      <td>1.92</td>
+      <td>0.01</td>
+      <td>1965183</td>
+      <td>10752</td>
+      <td>5.489340e+03</td>
+      <td>30.03</td>
+      <td>/home/boris/Desktop/projet_ppem/src/md5.c:262</td>
+      <td>0x404190</td>
+    </tr>
+    <tr>
+      <th>MD5_Init</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>380</td>
+      <td>380</td>
+      <td>1.060000e+00</td>
+      <td>1.06</td>
+      <td>/home/boris/Desktop/projet_ppem/src/md5.c:212</td>
+      <td>0x403650</td>
+    </tr>
+    <tr>
+      <th>body</th>
+      <td>716</td>
+      <td>1.91</td>
+      <td>1.91</td>
+      <td>1953406</td>
+      <td>1953406</td>
+      <td>2.728220e+03</td>
+      <td>2728.22</td>
+      <td>/home/boris/Desktop/projet_ppem/src/md5.c:105</td>
+      <td>0x4036a0</td>
+    </tr>
+    <tr>
+      <th>MD5_Final</th>
+      <td>358</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1178</td>
+      <td>645</td>
+      <td>3.290000e+00</td>
+      <td>1.80</td>
+      <td>/home/boris/Desktop/projet_ppem/src/md5.c:228</td>
+      <td>0x403e80</td>
+    </tr>
+    <tr>
+      <th>mandelbrotToYUV</th>
+      <td>358</td>
+      <td>1.33</td>
+      <td>1.33</td>
+      <td>1358144</td>
+      <td>1358144</td>
+      <td>3.793700e+03</td>
+      <td>3793.70</td>
+      <td>/home/boris/Desktop/projet_ppem/src/mandelbrot...</td>
+      <td>0x403360</td>
+    </tr>
+    <tr>
+      <th>yuvDisplay</th>
+      <td>358</td>
+      <td>0.47</td>
+      <td>0.41</td>
+      <td>477778</td>
+      <td>420967</td>
+      <td>1.334580e+03</td>
+      <td>1175.89</td>
+      <td>/home/boris/Desktop/projet_ppem/src/yuvDisplay...</td>
+      <td>0x404ad0</td>
+    </tr>
+    <tr>
+      <th>stopTiming</th>
+      <td>364</td>
+      <td>0.03</td>
+      <td>0.03</td>
+      <td>28067</td>
+      <td>28067</td>
+      <td>7.711000e+01</td>
+      <td>77.11</td>
+      <td>/home/boris/Desktop/projet_ppem/src/clock.c:44</td>
+      <td>0x402980</td>
+    </tr>
+    <tr>
+      <th>exitCallBack</th>
+      <td>818</td>
+      <td>0.03</td>
+      <td>0.03</td>
+      <td>28282</td>
+      <td>28282</td>
+      <td>3.457000e+01</td>
+      <td>34.57</td>
+      <td>/home/boris/Desktop/projet_ppem/src/yuvDisplay...</td>
+      <td>0x404770</td>
+    </tr>
+    <tr>
+      <th>yuvFinalize</th>
+      <td>1</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>4216</td>
+      <td>4212</td>
+      <td>4.216000e+03</td>
+      <td>4212.00</td>
+      <td>/home/boris/Desktop/projet_ppem/src/yuvDisplay...</td>
+      <td>0x404d70</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+

@@ -9,11 +9,17 @@
 #include <stdlib.h>
 #include <math.h>
 #include <omp.h>
+
 #include "mandelbrot.h"
 
 const unsigned char *YUV_IN_COLOR = (const unsigned char[]){0, 128, 128};   // YUV representation of black
 const unsigned char *YUV_MIN_COLOR = (const unsigned char[]){22, 228, 111}; // YUV representation of black
 const unsigned char *YUV_MAX_COLOR = (const unsigned char[]){72, 84, 255};  // YUV representation of Red
+
+//Compute sqrt in a look up table
+double* sqrt_mandelbrot_table;
+unsigned int prev_max_iter=0;
+
 
 /**
  * @brief Length of the trajectory array.
@@ -75,6 +81,27 @@ void fillMandelbrot(unsigned int width, unsigned int height, double x_min, doubl
 
 unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width, unsigned int height, unsigned int max_iter, unsigned char *yuv_image)
 {
+
+    //Populate the sqrt table
+    if(max_iter!=prev_max_iter){
+        prev_max_iter = max_iter;
+        //Free previous table
+        if(sqrt_mandelbrot_table!=NULL) free(sqrt_mandelbrot_table);
+        sqrt_mandelbrot_table = malloc(sizeof(double)*max_iter);
+
+        for(int i=0; i<max_iter; i++){
+            sqrt_mandelbrot_table[i] = sqrt((double)i / max_iter);
+        }
+    }
+
+    // Allocate memory for the YUV image
+    //unsigned char *yuv_image = (unsigned char *)malloc(width * height * 3 * sizeof(unsigned char));
+    if (yuv_image == NULL)
+    {
+        fprintf(stderr, "Memory allocation failed for yuv_image\n");
+        return NULL;
+    }
+
     // Create separate pointers for Y, U, and V components
     unsigned char *y = yuv_image;
     unsigned char *u = yuv_image + width * height;
@@ -82,9 +109,10 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
 
     // Fill the YUV image based on the Mandelbrot set values
     // Scan the pixels in 2x2 blocks to compute U and V values
-    //#pragma omp for schedule (dynamic,2)
+    #pragma omp parallel for schedule(static)
     for (unsigned int j = 0; j < height; j += 2)
     {
+        #pragma omp parallel for schedule(static)
         for (unsigned int i = 0; i < width; i += 2)
         {
             unsigned int u_val = 0;
@@ -108,7 +136,8 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
                     else
                     {
                         // Point is not in the Mandelbrot set, interpolate between YUV_MIN_COLOR and YUV_MAX_COLOR
-                        double t = sqrt((double)iter / max_iter);
+                        
+                        double t = sqrt_mandelbrot_table[iter];
                         y[idx] = (unsigned char)((1 - t) * YUV_MIN_COLOR[0] + t * YUV_MAX_COLOR[0]);
                         u_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[1] + t * YUV_MAX_COLOR[1]);
                         v_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[2] + t * YUV_MAX_COLOR[2]);
