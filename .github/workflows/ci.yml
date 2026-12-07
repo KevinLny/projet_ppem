@@ -61,7 +61,8 @@ jobs:
       - name: Execute profile_vizualizer.ipynb
         working-directory: trace_analyzer
         run: |
-          jupyter nbconvert --to html --execute profile_vizualizer.ipynb \
+            ln -sf mandelbrot ../build/Release/mandelbrot.exe
+            jupyter nbconvert --to html --execute profile_vizualizer.ipynb \
             --ExecutePreprocessor.timeout=180 \
             --output profile_report.html
 
