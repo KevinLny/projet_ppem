@@ -1,4 +1,6 @@
 build/*
+lib/SDL2-*/
+lib/SDL2_ttf-*/
 RemoteSystemsTempFiles/
 port_C6678/Debug
 port_C6678/Release
