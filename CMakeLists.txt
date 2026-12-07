@@ -78,3 +78,5 @@ else()
 	target_link_libraries(mandelbrot OpenMP::OpenMP_C ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} m)
 endif()
 
+add_executable(MD5_compare tests/MD5_compare.c)
+target_compile_options(MD5_compare PRIVATE -fno-instrument-functions)
