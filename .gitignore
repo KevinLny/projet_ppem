@@ -1,3 +1,5 @@
 build/*
 lib/SDL2-*/
 lib/SDL2_ttf-*/
+__pycache__/
+*.pyc
