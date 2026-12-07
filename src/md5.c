@@ -40,7 +40,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include <omp.h>
+#include <ti/runtime/openmp/omp.h>
 
 #include "md5.h"
 

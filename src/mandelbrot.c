@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include <omp.h>
+#include <ti/runtime/openmp/omp.h>
 
 #include "mandelbrot.h"
 
@@ -125,21 +125,20 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
                 {
                     unsigned int idx = (j + jj) * width + (i + ii);
                     unsigned int iter = mandelbrot_set[idx];
-                    if (iter >= max_iter)
+                    if (iter < max_iter)
+                    {
+                        // Point is not in the Mandelbrot set, interpolate between YUV_MIN_COLOR and YUV_MAX_COLOR
+                        double t = sqrt_mandelbrot_table[iter];
+                        y[idx] = (unsigned char)((1 - t) * YUV_MIN_COLOR[0] + t * YUV_MAX_COLOR[0]);
+                        u_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[1] + t * YUV_MAX_COLOR[1]);
+                        v_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[2] + t * YUV_MAX_COLOR[2]);
+                    }
+                    else
                     {
                         // Point is in the Mandelbrot set, use YUV_IN_COLOR
                         y[idx] = YUV_IN_COLOR[0];
                         u_val += YUV_IN_COLOR[1];
                         v_val += YUV_IN_COLOR[2];
-                    }
-                    else
-                    {
-                        // Point is not in the Mandelbrot set, interpolate between YUV_MIN_COLOR and YUV_MAX_COLOR
-                        
-                        double t = sqrt_mandelbrot_table[iter];
-                        y[idx] = (unsigned char)((1 - t) * YUV_MIN_COLOR[0] + t * YUV_MAX_COLOR[0]);
-                        u_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[1] + t * YUV_MAX_COLOR[1]);
-                        v_val += (unsigned char)((1 - t) * YUV_MIN_COLOR[2] + t * YUV_MAX_COLOR[2]);
                     }
                 }
             }

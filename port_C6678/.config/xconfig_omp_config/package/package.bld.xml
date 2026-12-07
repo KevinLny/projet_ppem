@@ -7,7 +7,7 @@
         <srcFile name="package/cfg/omp_config_pe66.c"/>
     </sources>
     <configscripts>
-        <srcFile name="C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/omp_config.cfg"/>
+        <srcFile name="C:/Users/bhilkens/projet_ppem/port_C6678/omp_config.cfg"/>
     </configscripts>
     <makefiles>
         <srcFile name="package.mak" src="package.bld"/>
@@ -43,7 +43,7 @@
         isPartial="false"
         xCfgScript="package/cfg/omp_config_pe66.cfg"
         xCfgPrefix="package/cfg/omp_config_pe66"
-        cfgScript="C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/omp_config.cfg"
+        cfgScript="C:/Users/bhilkens/projet_ppem/port_C6678/omp_config.cfg"
         cfgArgs="null"
         />
     </configurations>
@@ -55,7 +55,7 @@
         profile="release"
         xCfgScript="package/cfg/omp_config_pe66.cfg"
         xCfgPrefix="package/cfg/omp_config_pe66"
-        cfgScript="C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/omp_config.cfg"
+        cfgScript="C:/Users/bhilkens/projet_ppem/port_C6678/omp_config.cfg"
         cfgArgs="null"
         />
     </executables>

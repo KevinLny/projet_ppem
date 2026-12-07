@@ -7,7 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <omp.h>
+#include <ti/runtime/openmp/omp.h>
 
 #include "md5.h"
 #include "clock.h"
@@ -29,7 +29,6 @@ int main(int argc, char *argv[])
     yuvDisplayInit(0, DISPLAY_W, DISPLAY_H);
 	#endif
     // Cumulative time and steps
-    double cumulativeTime = 0;
     unsigned int cumulativeSteps = 0;
 
     // Allocate memory for the Mandelbrot set array
@@ -82,9 +81,10 @@ int main(int argc, char *argv[])
         TrajectoryPoint *origin = &trajectory[originIndex];
         TrajectoryPoint *destination = &trajectory[destinationIndex];
 
+
 		#if defined(_WIN32) || defined(__linux__ )
         // Reset timing for this waypoint segment.
-        #pragma omp master
+		#pragma omp master
         startTiming(0);
 		#endif
         // Print the mandelbrot for the given waypoints
@@ -131,7 +131,6 @@ int main(int argc, char *argv[])
 
         #pragma omp master
         {
-        cumulativeSteps += step;
 
 		#if defined(_WIN32) || defined(__linux__ )
 		// Display clock
@@ -142,7 +141,7 @@ int main(int argc, char *argv[])
 		double cumulativeFps = cumulativeSteps / cumulativeTime;
 		printf("FPS: %.2f (global: %.2f)\n", fps, cumulativeFps);
 		#else
-		printf("Nb of frames processed: %d, global: %d\n", step, cumulativeSteps);
+		printf("Nb of frames processed: %d\n", step);
 		#endif
         }
 

@@ -11,7 +11,7 @@ var makeAssembly = false;
 var Executable = xdc.module('xdc.bld.Executable');
 
 var exeOpts = new Executable.Attrs({
-        cfgScript: 'C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/omp_config.cfg',
+        cfgScript: 'C:/Users/bhilkens/projet_ppem/port_C6678/omp_config.cfg',
         profile: 'release',
         cfgHome: 'xconfig_omp_config',
 });
@@ -47,8 +47,8 @@ else {
 }
 
 var thisObj = {
-    cfg:        'C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/omp_config.cfg',
-    outputPath: 'C:/Users/bhilkens/Downloads/projet_ppem/port_C6678/.config/xconfig_omp_config',
+    cfg:        'C:/Users/bhilkens/projet_ppem/port_C6678/omp_config.cfg',
+    outputPath: 'C:/Users/bhilkens/projet_ppem/port_C6678/.config/xconfig_omp_config',
     exeName:    'omp_config' + suffix,
     exeIntName: 'omp_config' + suffix.replace('.', '_'),
     targ:       targ,
