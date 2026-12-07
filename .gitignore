@@ -1,4 +1,5 @@
-build/
-dat/
-.vscode/
-trace_analyzer/__pycache__
+build/*
+lib/SDL2-*/
+lib/SDL2_ttf-*/
+__pycache__/
+*.pyc

@@ -50,20 +50,24 @@ unsigned int mandelbrot(complex double c, unsigned int max_iter)
     return iter;
 }
 
-unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_min, double x_max, double y_min, double y_max, unsigned int max_iter, unsigned int *mandelbrot_set)
+void fillMandelbrot(unsigned int width, unsigned int height, double x_min, double x_max, double y_min, double y_max, unsigned int max_iter, unsigned int *mandelbrot_set)
 {
 
     // Check that the precision of the complex number is sufficient for the given range
     if (x_min + (x_max - x_min) * 1.0 / (width - 1) == x_min || y_min + (y_max - y_min) * 1.0 / (height - 1) == y_min)
     {
         fprintf(stderr, "Range is too small for sufficient precision\n");
-        return NULL;
+        //free(mandelbrot_set);
+        return;
     }
+    
 
     // Fill the Mandelbrot set array
-    for (unsigned int j = 0; j < height; j++)
+    unsigned int i, j;
+    #pragma omp for schedule(dynamic, 2)
+    for (/*unsigned int*/ j = 0; j < height; j++)
     {
-        for (unsigned int i = 0; i < width; i++)
+        for (/*unsigned int*/ i = 0; i < width; i++)
         {
             double x = x_min + (x_max - x_min) * i / (width - 1);
             double y = y_min + (y_max - y_min) * j / (height - 1);
@@ -72,7 +76,7 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
         }
     }
 
-    return mandelbrot_set;
+    return;
 }
 
 unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width, unsigned int height, unsigned int max_iter, unsigned char *yuv_image)
@@ -115,6 +119,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
             unsigned int v_val = 0;
             // Process each pixel in the 2x2 block
             // Accumulate U and V values for the 2x2 block
+            
             for (unsigned int jj = 0; jj < 2; jj++)
             {
                 for (unsigned int ii = 0; ii < 2; ii++)
