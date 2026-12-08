@@ -73,9 +73,9 @@ add_executable(mandelbrot ${source_files} ${header_files})
 find_package(OpenMP REQUIRED)
 
 if (WIN32)
-	target_link_libraries(mandelbrot OpenMP::OpenMP_C ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY})
+	target_link_libraries(mandelbrot OpenMP::OpenMP_C ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} -fopenmp)
 else()
-	target_link_libraries(mandelbrot OpenMP::OpenMP_C ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} m)
+	target_link_libraries(mandelbrot OpenMP::OpenMP_C ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} m -fopenmp)
 endif()
 
 add_executable(MD5_compare tests/MD5_compare.c)
