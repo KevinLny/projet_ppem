@@ -112,7 +112,7 @@ int main(int argc, char *argv[])
 
             if (hasprev){
                 // Compute MD5
-                #pragma omp single nowait
+                #pragma omp master
                 MD5_Update(DISPLAY_H * DISPLAY_W * sizeof(unsigned int), mandelbrot_set[prev]);
 
                 // Display mandelbrot
@@ -128,7 +128,7 @@ int main(int argc, char *argv[])
             hasprev = 1;
             cur = (cur + 1) % 2;
             prev = (prev + 1) % 2;
-
+        }
         #pragma omp master
         {
 
@@ -150,7 +150,6 @@ int main(int argc, char *argv[])
         originIndex = (originIndex + 1) % trajectoryLength;
         destinationIndex = (destinationIndex + 1) % trajectoryLength;
         }
-    }
     }
 
 
