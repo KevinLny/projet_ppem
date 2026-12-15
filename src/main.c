@@ -119,7 +119,7 @@ int main(int argc, char *argv[])
             // Compute mandelbrot
             fillMandelbrot(DISPLAY_H, DISPLAY_W, xMin, xMax, yMin, yMax, MAX_ITER, mandelbrot_set[cur]);
 
-            //#pragma omp barrier //To be sure that all threads are done before the next iteration of the for loop
+            #pragma omp barrier //To be sure that all threads are done before the next iteration of the for loop
             hasdisplayed = hasprev;
             hasprev = 1;
             cur = (cur + 1) % 2;
